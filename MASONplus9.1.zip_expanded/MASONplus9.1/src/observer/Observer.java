@@ -289,7 +289,12 @@ public class Observer implements ObserverInterface {
 	}
 	
 	public void upDateHistogramChart(int time, double [] data, long upDateInterval ) {
-		if(!state.gui.chartTypeH) {
+		if(state.gui == null) {
+			System.out.println("GUI is null; cannot update histogram.");
+			return;
+		}
+		state.gui.ensureHistogramChartInitialized();
+		if(!state.gui.chartTypeH || state.gui.chartHistogram == null) {
 			System.out.println("Histogram chart is null!");
 			return;//nothing to do
 		}
@@ -298,7 +303,12 @@ public class Observer implements ObserverInterface {
 	}
 	
 	public void upDateHistogramChart(int index,int time, double [] data, long upDateInterval ) {
-		if(!state.gui.arrayChartTypeH) {
+		if(state.gui == null) {
+			System.out.println("GUI is null; cannot update histogram array.");
+			return;
+		}
+		state.gui.ensureHistogramChartInitialized();
+		if(!state.gui.arrayChartTypeH || state.gui.arrayChartHistogram == null || state.gui.arrayChartHistogram[index] == null) {
 			System.out.println("Histogram chart array is null!");
 			return;//nothing to do
 		}

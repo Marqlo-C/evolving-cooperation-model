@@ -166,6 +166,10 @@ public class GUIStateSweep extends GUIState {
 					| NoSuchMethodException | SecurityException e) {
 				e.printStackTrace();
 			}
+			if(ex == null) {
+				System.out.println("Failed to create GUI instance.");
+				return;
+			}
 			
 			s.setGui(ex);
 			Console c = new Console(ex);
@@ -215,6 +219,10 @@ public class GUIStateSweep extends GUIState {
 						| NoSuchMethodException | SecurityException e) {
 					e.printStackTrace();
 				}
+				if(ex == null) {
+					System.out.println("Failed to create GUI instance.");
+					return;
+				}
 				s.setGui(ex);
 				Console c = new Console(ex);
 				c.setVisible(true);
@@ -255,6 +263,10 @@ public class GUIStateSweep extends GUIState {
 			} catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException
 					| NoSuchMethodException | SecurityException e) {
 				e.printStackTrace();
+			}
+			if(ex == null) {
+				System.out.println("Failed to create GUI instance.");
+				return;
 			}
 			Console c = new Console(ex);
 			s.setGui(ex);
@@ -606,7 +618,11 @@ public class GUIStateSweep extends GUIState {
 
 
 		// attach the display
+		// Ensure any histogram chart requested earlier is actually created and registered
+		// with the controller now that init has a Controller available.
+		ensureHistogramChartInitialized();
 	}
+
 	private void setMetadata(final TimeSeriesChartGenerator chart, final String title, final String xLabel, final String yLabel) {
 		chart.setTitle( title );
 		chart.setXAxisLabel(xLabel);
@@ -619,6 +635,27 @@ public class GUIStateSweep extends GUIState {
 		chart.setXAxisLabel(xLabel);
 		chart.setYAxisLabel(yLabel);
 
+	}
+
+	/**
+	 * Ensure a histogram chart exists when chartTypeH has been enabled but the chart
+	 * generator has not yet been created (for example if updates occur before init()).
+	 */
+	public void ensureHistogramChartInitialized() {
+		if(!chartTypeH || chartHistogram != null) {
+			return;
+		}
+		chartHistogram = new HistogramGenerator();
+		setMetadata( chartHistogram, chartTitleH, xLabelH, yLabelH );
+		displayFrameChartH = chartHistogram.createFrame();
+		if(controller != null) {
+			controller.registerFrame(displayFrameChartH);
+		}
+		displayFrameChartH.setVisible(true);
+		chartHistogram.removeAllSeries();
+		String uniqueChartId = chartHistogram.getTitle();
+		double[] data = new double[bins];
+		chartHistogram.addSeries(data, bins, uniqueChartId, null);
 	}
 
 	private void initChart(Controller c) {

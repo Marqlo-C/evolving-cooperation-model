@@ -134,18 +134,30 @@ public class Experimenter extends Observer {
 	}
 	
 	public void strategyDistribution(Environment state) {
-		if(state.sparseSpace == null) return;
-		Bag agents = state.sparseSpace.getAllObjects();
-		if(agents == null || agents.numObjs == 0) {
-			return;
-		}
-		double[] data = new double[agents.numObjs];
-		for(int i=0;i<agents.numObjs;i++) {
-			Agent a = (Agent)agents.objs[i];
-			data[i] = a.strategy.id();
-		}
-		upDateHistogramChart((int)state.schedule.getSteps(), data, 1000);
-	}
+        if(state.sparseSpace == null) return;
+        Bag agents = state.sparseSpace.getAllObjects();
+        if(agents == null || agents.numObjs == 0) {
+            return;
+        }
+        double[] data = new double[agents.numObjs];
+        for(int i=0;i<agents.numObjs;i++) {
+            Agent a = (Agent)agents.objs[i];
+            data[i] = a.strategy.id();
+        }
+        // Ensure the histogram chart configuration exists. In some launch paths the
+        // observer may be scheduled before the GUI is fully initialized, leaving
+        // state.gui or the generator null. Try to initialize chart metadata statically
+        // if GUI is not yet available, otherwise ensure the GUI instance has
+        // initialized the histogram generator/frame.
+        if(state.gui != null) {
+            state.gui.ensureHistogramChartInitialized();
+        } else {
+            // Make sure the static configuration is set so the chart will be
+            // created later when the GUI initializes.
+            sweep.GUIStateSweep.initializeHistogramChart("Strategy Distribution", "Strategy", "Count", Strategy.values().length);
+        }
+        upDateHistogramChart((int)state.schedule.getSteps(), data, 1000);
+    }
 
 	public void step(SimState state) {
 		super.step(state);
