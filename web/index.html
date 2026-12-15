@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evolving Cooperation · Spatial Prisoner's Dilemma</title>
+  <meta name="description" content="An agent-based simulation of the iterated prisoner's dilemma. Tit-for-Tat, Pavlov, walk-away and plain cooperators compete, reproduce and die on a 100×100 grid.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='5' cy='8' r='4' fill='%23338ced'/><circle cx='11' cy='8' r='4' fill='%23eb6263'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Evolving Cooperation</h1>
+      <p class="sub">A spatial, evolutionary prisoner's dilemma. Every dot is an agent that plays its neighbors, earns or loses resources, reproduces at 30 and dies of old age or debt.</p>
+    </div>
+    <a class="src" href="https://github.com/Marqlo-C/evolving-cooperation" target="_blank" rel="noopener">Source on GitHub ↗</a>
+  </header>
+
+  <main class="stage">
+    <section class="world">
+      <canvas id="grid" width="600" height="600" aria-label="Simulation grid"></canvas>
+      <div class="hud"><span id="stepLabel">step 0</span><span id="popLabel">0 agents</span></div>
+    </section>
+
+    <section class="panel">
+      <label class="field">
+        <span>Scenario</span>
+        <select id="preset"></select>
+      </label>
+      <p id="blurb" class="blurb"></p>
+
+      <div class="buttons">
+        <button id="play" class="primary">Play</button>
+        <button id="stepBtn">Step</button>
+        <button id="reset">Reset</button>
+      </div>
+
+      <label class="field row">
+        <span>Speed</span>
+        <input id="speed" type="range" min="1" max="20" value="6">
+      </label>
+
+      <ul id="legend" class="legend"></ul>
+
+      <details class="tweaks">
+        <summary>Tune the model</summary>
+        <div class="grid2">
+          <label>Memory size <input id="memorySize" type="number" min="2" max="20" value="3"></label>
+          <label>Mutation rate <input id="mutationRate" type="number" min="0" max="1" step="0.005" value="0"></label>
+          <label>Both cooperate <input id="pCC" type="number" step="1" value="3"></label>
+          <label>Both defect <input id="pDD" type="number" step="1" value="0"></label>
+          <label>Sucker (C vs D) <input id="pCD" type="number" step="1" value="-1"></label>
+          <label>Temptation (D vs C) <input id="pDC" type="number" step="1" value="5"></label>
+          <label>Seed <input id="seed" type="number" min="1" value="1"></label>
+        </div>
+        <p class="hint">Changes apply on Reset.</p>
+      </details>
+    </section>
+
+    <section class="chartwrap">
+      <div class="chartHead">
+        <h2>Population by strategy</h2>
+        <span class="muted">hover to read a step</span>
+      </div>
+      <div class="chartBox">
+        <canvas id="chart" height="220" aria-label="Population over time"></canvas>
+        <div id="tip" class="tip" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="explain">
+    <div>
+      <h2>The game</h2>
+      <table class="payoff">
+        <thead><tr><th></th><th>They cooperate</th><th>They defect</th></tr></thead>
+        <tbody>
+          <tr><th>I cooperate</th><td>+3</td><td>−1</td></tr>
+          <tr><th>I defect</th><td>+5</td><td>0</td></tr>
+        </tbody>
+      </table>
+      <p>Defecting always pays more in a single round. Cooperation only wins if strategies can tell who to trust.</p>
+    </div>
+    <div>
+      <h2>The strategies</h2>
+      <dl>
+        <dt>Tit-for-Tat</dt><dd>Cooperates with strangers, then copies whatever this partner did last time.</dd>
+        <dt>Pavlov</dt><dd>Win-stay, lose-shift. Repeats its last move if it paid off and switches if it didn't.</dd>
+        <dt>Walk-away</dt><dd>No memory. Moves somewhere else after being defected on.</dd>
+        <dt>Mobile vs. stationary</dt><dd>Mobile agents wander until they find a partner. Stationary ones wait.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <footer>Ported from a Java/MASON model built for PSC 120 at UC Davis.</footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
