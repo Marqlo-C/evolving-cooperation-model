@@ -245,26 +245,31 @@ export class Simulation {
 
 export const PRESETS = {
   'defectors-win': {
+    chip: 'C vs. D',
     title: 'Cooperators vs. defectors',
     blurb: 'Defectors feed on cooperators, then starve when the cooperators run out. Boom, bust, and often nobody left.',
     counts: { COOPERATOR: 500, DEFECTOR: 500 },
   },
   'tft-vs-d': {
+    chip: 'Tit-for-Tat vs. D',
     title: 'Tit-for-Tat vs. defectors',
     blurb: 'Tit-for-Tat cooperates first, then copies its partner. Defectors get one free hit per partner and nothing after.',
     counts: { TFT_MOBILE: 500, DEFECTOR: 500 },
   },
   'pavlov-vs-tft': {
+    chip: 'Pavlov vs. TFT',
     title: 'Pavlov vs. Tit-for-Tat vs. defectors',
     blurb: 'Two memory strategies against the same threat. Both shut defectors out, then split the grid.',
     counts: { TFT_MOBILE: 340, PAVLOV_MOBILE: 330, DEFECTOR: 330 },
   },
   'mobile-vs-stationary': {
+    chip: 'Mobile vs. stationary',
     title: 'Mobile vs. stationary memory',
     blurb: 'Same rules, but half the population never moves. Staying put means fewer partners, and the stationary half fades out.',
     counts: { TFT_MOBILE: 250, TFT_STATIONARY: 250, PAVLOV_MOBILE: 250, PAVLOV_STATIONARY: 250 },
   },
   'walkaway': {
+    chip: 'Walk away',
     title: 'Walk away from defectors',
     blurb: 'No memory, just distance. Walk-away cooperators leave after being cheated and the two sides cycle instead of one winning.',
     counts: { WALKAWAY_COOPERATOR: 500, DEFECTOR: 500 },

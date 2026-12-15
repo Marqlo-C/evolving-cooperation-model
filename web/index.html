@@ -1,99 +1,105 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Evolving Cooperation · Spatial Prisoner's Dilemma</title>
-  <meta name="description" content="An agent-based simulation of the iterated prisoner's dilemma. Tit-for-Tat, Pavlov, walk-away and plain cooperators compete, reproduce and die on a 100×100 grid.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='5' cy='8' r='4' fill='%23338ced'/><circle cx='11' cy='8' r='4' fill='%23eb6263'/></svg>">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cooperation Lab | Marq Lott</title>
+  <meta name="description" content="An evolutionary prisoner's dilemma in the browser: Tit-for-Tat, Pavlov and walk-away agents compete, reproduce and die on a 100×100 grid.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Spectral:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/lab.css">
 </head>
-<body>
-  <header class="top">
-    <div>
-      <h1>Evolving Cooperation</h1>
-      <p class="sub">A spatial, evolutionary prisoner's dilemma. Every dot is an agent that plays its neighbors, earns or loses resources, reproduces at 30 and dies of old age or debt.</p>
-    </div>
-    <a class="src" href="https://github.com/Marqlo-C/evolving-cooperation" target="_blank" rel="noopener">Source on GitHub ↗</a>
+<body class="band lab">
+  <header class="nav-wrap">
+    <nav class="nav container">
+      <a class="wordmark" href="https://marqlott.dev/"><span class="logo" aria-hidden="true">ml</span>Marq Lott</a>
+      <div class="nav-links">
+        <a href="https://marqlott.dev/#projects">Projects</a>
+        <a href="https://marqlott.dev/#timeline">Experience</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-link-quiet" href="https://github.com/Marqlo-C/evolving-cooperation" target="_blank" rel="noopener">Source</a>
+        <a class="btn btn-primary btn-sm" href="https://marqlott.dev/#contact">Get in touch</a>
+      </div>
+    </nav>
   </header>
 
-  <main class="stage">
-    <section class="world">
-      <canvas id="grid" width="600" height="600" aria-label="Simulation grid"></canvas>
-      <div class="hud"><span id="stepLabel">step 0</span><span id="popLabel">0 agents</span></div>
-    </section>
+  <main class="container lab-main">
+    <div class="lab-head">
+      <p class="eyebrow accent">Lab · Cooperation</p>
+      <h1>Trust, evolved.</h1>
+      <p class="lab-lede">Two thousand agents play the prisoner's dilemma with their neighbors. Winners reproduce, losers starve. Pick a matchup and watch which strategy inherits the grid.</p>
+    </div>
 
-    <section class="panel">
-      <label class="field">
-        <span>Scenario</span>
-        <select id="preset"></select>
-      </label>
-      <p id="blurb" class="blurb"></p>
-
-      <div class="buttons">
-        <button id="play" class="primary">Play</button>
-        <button id="stepBtn">Step</button>
-        <button id="reset">Reset</button>
-      </div>
-
-      <label class="field row">
-        <span>Speed</span>
-        <input id="speed" type="range" min="1" max="20" value="6">
-      </label>
-
-      <ul id="legend" class="legend"></ul>
-
-      <details class="tweaks">
-        <summary>Tune the model</summary>
-        <div class="grid2">
-          <label>Memory size <input id="memorySize" type="number" min="2" max="20" value="3"></label>
-          <label>Mutation rate <input id="mutationRate" type="number" min="0" max="1" step="0.005" value="0"></label>
-          <label>Both cooperate <input id="pCC" type="number" step="1" value="3"></label>
-          <label>Both defect <input id="pDD" type="number" step="1" value="0"></label>
-          <label>Sucker (C vs D) <input id="pCD" type="number" step="1" value="-1"></label>
-          <label>Temptation (D vs C) <input id="pDC" type="number" step="1" value="5"></label>
-          <label>Seed <input id="seed" type="number" min="1" value="1"></label>
+    <div class="window lab-window">
+      <div class="window-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-title">cooperation.sim</span></div>
+      <div class="lab-toolbar">
+        <div class="chips" id="presets" role="group" aria-label="Scenario"></div>
+        <div class="controls">
+          <button class="ctl" id="play" aria-label="Play">▶</button>
+          <button class="ctl" id="stepBtn" title="Advance one step (→)">Step</button>
+          <button class="ctl" id="reset" title="Restart with the same seed (R)">Reset</button>
+          <label class="ctl-range">Speed <input id="speed" type="range" min="1" max="20" value="8"><output id="speed-v">8</output></label>
+          <button class="ctl toggle" id="tuneBtn" aria-pressed="false" aria-controls="tune">Tune</button>
         </div>
-        <p class="hint">Changes apply on Reset.</p>
-      </details>
-    </section>
+      </div>
+      <div class="lab-tune" id="tune" hidden>
+        <label>Both cooperate <input id="pCC" type="number" step="1" value="3"></label>
+        <label>Both defect <input id="pDD" type="number" step="1" value="0"></label>
+        <label>Sucker <input id="pCD" type="number" step="1" value="-1"></label>
+        <label>Temptation <input id="pDC" type="number" step="1" value="5"></label>
+        <label>Memory <input id="memorySize" type="number" min="2" max="20" value="3"></label>
+        <label>Mutation <input id="mutationRate" type="number" min="0" max="1" step="0.005" value="0"></label>
+        <label>Seed <input id="seed" type="number" min="1" value="1"></label>
+        <span class="tune-note">Applies on reset</span>
+      </div>
+      <div class="lab-stage">
+        <div class="world">
+          <canvas id="grid" aria-label="Simulation grid. Each dot is an agent colored by strategy."></canvas>
+          <pre class="simstats" id="stats" aria-live="off"></pre>
+        </div>
+        <div class="side">
+          <p class="blurb" id="blurb"></p>
+          <ul class="legend" id="legend"></ul>
+          <div class="chart-head"><span class="eyebrow">Population</span><span class="faint">hover to scrub</span></div>
+          <div class="chart-box">
+            <canvas id="chart" aria-label="Population by strategy over time"></canvas>
+            <div class="tip" id="tip" hidden></div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-    <section class="chartwrap">
-      <div class="chartHead">
-        <h2>Population by strategy</h2>
-        <span class="muted">hover to read a step</span>
+    <div class="lab-notes">
+      <div>
+        <p class="eyebrow">The game</p>
+        <table class="payoff">
+          <thead><tr><th></th><th>they C</th><th>they D</th></tr></thead>
+          <tbody>
+            <tr><th>I cooperate</th><td>+3</td><td>−1</td></tr>
+            <tr><th>I defect</th><td>+5</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p>Defecting pays more in any single round. Cooperation only survives if a strategy can work out who to trust.</p>
       </div>
-      <div class="chartBox">
-        <canvas id="chart" height="220" aria-label="Population over time"></canvas>
-        <div id="tip" class="tip" hidden></div>
+      <div>
+        <p class="eyebrow">Tit-for-Tat &amp; Pavlov</p>
+        <p>Both remember their last few partners. Tit-for-Tat opens with cooperation and then copies its partner. Pavlov keeps its last move if it paid off and switches if it didn't. Walk-away agents have no memory and just leave after being cheated.</p>
       </div>
-    </section>
+      <div>
+        <p class="eyebrow">Where it started</p>
+        <p>A JS port of a Java/MASON model I built for an agent-based modeling lab at UC Davis, where I wrote the Tit-for-Tat and Pavlov strategies. Same rules, same payoffs, now in a tab.</p>
+      </div>
+    </div>
   </main>
 
-  <section class="explain">
-    <div>
-      <h2>The game</h2>
-      <table class="payoff">
-        <thead><tr><th></th><th>They cooperate</th><th>They defect</th></tr></thead>
-        <tbody>
-          <tr><th>I cooperate</th><td>+3</td><td>−1</td></tr>
-          <tr><th>I defect</th><td>+5</td><td>0</td></tr>
-        </tbody>
-      </table>
-      <p>Defecting always pays more in a single round. Cooperation only wins if strategies can tell who to trust.</p>
-    </div>
-    <div>
-      <h2>The strategies</h2>
-      <dl>
-        <dt>Tit-for-Tat</dt><dd>Cooperates with strangers, then copies whatever this partner did last time.</dd>
-        <dt>Pavlov</dt><dd>Win-stay, lose-shift. Repeats its last move if it paid off and switches if it didn't.</dd>
-        <dt>Walk-away</dt><dd>No memory. Moves somewhere else after being defected on.</dd>
-        <dt>Mobile vs. stationary</dt><dd>Mobile agents wander until they find a partner. Stationary ones wait.</dd>
-      </dl>
-    </div>
-  </section>
-
-  <footer>Ported from a Java/MASON model built for PSC 120 at UC Davis.</footer>
+  <footer class="footer container">
+    <span>© Marq Lott</span>
+    <a href="https://marqlott.dev/">← Back to portfolio</a>
+  </footer>
 
   <script type="module" src="app.js"></script>
 </body>

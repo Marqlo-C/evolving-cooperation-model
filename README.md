@@ -2,7 +2,7 @@
 
 An agent-based simulation of the iterated prisoner's dilemma. Two thousand agents on a 100×100 grid play their neighbors, earn or lose resources, reproduce, and die. Strategies that cooperate well spread. Strategies that get exploited disappear.
 
-**[Live demo →](https://evolving-cooperation.pages.dev)**
+**Live:** https://cooperation.marqlott.dev
 
 ![Tit-for-Tat taking over a population of defectors](docs/demo.gif)
 
@@ -64,7 +64,7 @@ python3 -m http.server 8000
 ```
 
 URL parameters load a scenario and fast-forward it, which is handy for sharing a specific moment:
-`?preset=tft-vs-d&steps=150&seed=2`
+`?preset=tft-vs-d&steps=150&seed=2`. Keyboard: `Space` plays or pauses, `→` steps, `R` resets.
 
 **Java version.** Needs MASON and the course's MASONplus library on the classpath (not included here). Import `java/` into Eclipse as a Java project, add both libraries, and run `evolutionaryGames.GUI`. The `runTimeFile` configures output for parameter sweeps.
 
@@ -74,9 +74,9 @@ The site is a static folder, so Cloudflare Pages serves it as is:
 
 1. Cloudflare dashboard → Workers & Pages → Create → Pages → connect this repo
 2. Framework preset: **None**, build command: *(empty)*, build output directory: **`web`**
-3. Deploy
+3. Deploy, then add `cooperation.marqlott.dev` under the project's Custom domains
 
-To refresh the README screenshot from the live site: `python docs/capture.py https://<your-site>.pages.dev`
+To refresh the README screenshot from the live site: `python docs/capture.py https://cooperation.marqlott.dev`
 
 ## Layout
 
@@ -84,6 +84,8 @@ To refresh the README screenshot from the live site: `python docs/capture.py htt
 web/                 browser version (Cloudflare Pages root)
   sim.js             simulation engine, a port of the Java rules
   app.js             rendering, chart, controls
+  css/site.css       shared styles from marqlott.dev
+  css/lab.css        page styles
 java/src/evolutionaryGames/
   Agent.java         strategies, movement, play, reproduction
   Environment.java   parameters and population setup
