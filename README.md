@@ -6,7 +6,7 @@ An agent-based simulation of the iterated prisoner's dilemma. Two thousand agent
 
 ![Tit-for-Tat taking over a population of defectors](docs/demo.gif)
 
-The original model is Java on the [MASON](https://cs.gmu.edu/~eclab/projects/mason/) multi-agent framework, written for PSC 120 at UC Davis. The `web/` folder is a dependency-free JavaScript port of the same rules, so it runs in a browser.
+The original model is Java on the [MASON](https://cs.gmu.edu/~eclab/projects/mason/) multi-agent framework, written for Agent-Based Modeling (PSC 120) at UC Davis. The `web/` folder is a dependency-free JavaScript port of the same rules, so it runs in a browser.
 
 ## What happens
 
